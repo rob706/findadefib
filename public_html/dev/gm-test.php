@@ -35,6 +35,11 @@ body {
     margin: 0;
     padding: 0;
 }
+a, a:hover, a:visited, a:link {
+    color: #263238;
+    text-decoration: none;
+    text-decoration-line: none;
+}
 
 /*
  * Always set the map height explicitly to define the size of the div element
@@ -308,7 +313,7 @@ body {
             <span class="fa-sr-only">${defib.status}</span>
         </div>
         <div class="details">
-            <div class="price">${defib.address}</div>
+            <div class="price"><a href="/view_aed/${defib.aed_id}.htm" target="_blank">${defib.address}</a></div>
             <div class="address">${defib.description}</div>
             <div class="features">
             <div>

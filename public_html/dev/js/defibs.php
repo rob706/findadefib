@@ -20,7 +20,8 @@
             end as status,
             pc.exp_early,
             m.aed_batterystatus,
-            case when m.box_rescuereadykit = 1 then 'Yes' else 'No' end as rescuereadykit
+            case when m.box_rescuereadykit = 1 then 'Yes' else 'No' end as rescuereadykit,
+            m.aed_id
         from
             aed_machines as m
             left join (
@@ -71,6 +72,7 @@
                 pads_min: '".$defib['exp_early']."',
                 battery_status: '".$defib['aed_batterystatus']."',
                 rescue_ready_kit: '".$defib['rescuereadykit']."',
+                aed_id: '".$defib['aed_id']."',
 
             },
             ";
