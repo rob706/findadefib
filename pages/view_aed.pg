@@ -1,0 +1,234 @@
+<?php
+
+$aed_id = $conn->real_escape_string($_GET['id']);
+
+$q = $conn->query("
+  select
+    *
+  from
+    aed_machines
+  where
+    aed_id = ".$aed_id."
+  limit 0,1
+");
+
+$aed = $q->fetch_assoc();
+
+?>
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">View AED</h1>
+</div>
+<div class="table-responsive">
+  <form action="/core/update_aed.php" method="post" enctype='multipart/form-data'>
+    <input type="hidden" name="aed_id" value="<?php echo $aed['aed_id']; ?>">
+<table width="100%" class="table table-striped table-sm">
+  <tr>
+    <td width="20%">AED Location</td>
+    <td><textarea name="aed_location" cols="40" rows="3"><?php echo $aed['aed_location']; ?></textarea></td>
+  </tr>
+  <tr>
+    <td>Location What3Words</td>
+    <td><input name="aed_w3w" value="<?php echo $aed['aed_w3w']; ?>"></td>
+  </tr>
+  <tr>
+    <td>AED Location (Picture)</td>
+    <td><input type="file" name="aed_location_pic"> | <?php if(file_exists("../images/".$aed['aed_id']."_location.jpg")) echo "<br><a href=\"/images/".$aed['aed_id']."_location.jpg\" target=\"_blank\">View Location</a>";
+        if(file_exists("../images/".$aed['aed_id']."_location.jpeg")) echo "<br><a href=\"/images/".$aed['aed_id']."_location.jpeg\" target=\"_blank\">View Location</a>";
+        if(file_exists("../images/".$aed['aed_id']."_location.png")) echo "<br><a href=\"/images/".$aed['aed_id']."_location.png\" target=\"_blank\">View Location</a>"; ?></td>
+  </tr>
+  <tr>
+    <td>AED Condition</td>
+    <td><textarea name="aed_condition" cols="40" rows="3"><?php echo $aed['aed_condition']; ?></textarea></td>
+  </tr>
+  <tr>
+    <td>AED Condition (Picture)</td>
+    <td><input type="file" name="aed_condition_pic"> | <?php if(file_exists("../images/".$aed['aed_id']."_condition.jpg")) echo "<br><a href=\"/images/".$aed['aed_id']."_condition.jpg\" target=\"_blank\">View Location</a>";
+        if(file_exists("../images/".$aed['aed_id']."_condition.jpeg")) echo "<br><a href=\"/images/".$aed['aed_id']."_condition.jpeg\" target=\"_blank\">View Location</a>";
+        if(file_exists("../images/".$aed['aed_id']."_condition.png")) echo "<br><a href=\"/images/".$aed['aed_id']."_condition.png\" target=\"_blank\">View Location</a>"; ?></td>
+  </tr>
+  <tr>
+    <td colspan="2"><b>AED Availability</b></td>
+  </tr>
+  <tr>
+    <td>Monday</td>
+    <td><input type="time" name="mon_start" value="<?php echo $aed['aed_time_mon_start']; ?>"> - <input type="time" name="mon_end" value="<?php echo $aed['aed_time_mon_end']; ?>"> | Not Available <input type="checkbox" name="available_mon" <?php if($aed['aed_available_mon'] == "1") echo "checked"; ?>>
+  </tr>
+  <tr>
+    <td>Tuesday</td>
+    <td><input type="time" name="tue_start" value="<?php echo $aed['aed_time_tue_start']; ?>"> - <input type="time" name="tue_end" value="<?php echo $aed['aed_time_tue_end']; ?>"> | Not Available <input type="checkbox" name="available_tue" <?php if($aed['aed_available_tue'] == "1") echo "checked"; ?>>
+  </tr>
+  <tr>
+    <td>Wednesday</td>
+    <td><input type="time" name="wed_start" value="<?php echo $aed['aed_time_wed_start']; ?>"> - <input type="time" name="wed_end" value="<?php echo $aed['aed_time_wed_end']; ?>"> | Not Available <input type="checkbox" name="available_wed" <?php if($aed['aed_available_wed'] == "1") echo "checked"; ?>>
+  </tr>
+  <tr>
+    <td>Thursday</td>
+    <td><input type="time" name="thur_start" value="<?php echo $aed['aed_time_thur_start']; ?>"> - <input type="time" name="thur_end" value="<?php echo $aed['aed_time_thur_end']; ?>"> | Not Available <input type="checkbox" name="available_thur" <?php if($aed['aed_available_thur'] == "1") echo "checked"; ?>>
+  </tr>
+  <tr>
+    <td>Friday</td>
+    <td><input type="time" name="fri_start" value="<?php echo $aed['aed_time_fri_start']; ?>"> - <input type="time" name="fri_end" value="<?php echo $aed['aed_time_fri_end']; ?>"> | Not Available <input type="checkbox" name="available_fri" <?php if($aed['aed_available_fri'] == "1") echo "checked"; ?>>
+  </tr>
+  <tr>
+    <td>Saturday</td>
+    <td><input type="time" name="sat_start" value="<?php echo $aed['aed_time_sat_start']; ?>"> - <input type="time" name="sat_end" value="<?php echo $aed['aed_time_sat_end']; ?>"> | Not Available <input type="checkbox" name="available_sat" <?php if($aed['aed_available_sat'] == "1") echo "checked"; ?>>
+  </tr>
+  <tr>
+    <td>Sun</td>
+    <td><input type="time" name="sun_start" value="<?php echo $aed['aed_time_sun_start']; ?>"> - <input type="time" name="sun_end" value="<?php echo $aed['aed_time_sun_end']; ?>"> | Not Available <input type="checkbox" name="available_sun" <?php if($aed['aed_available_sun'] == "1") echo "checked"; ?>>
+  </tr>
+  <tr>
+    <td>AED Signage</td>
+    <td><textarea name="aed_signage" cols="40" rows="3"><?php echo $aed['aed_signage']; ?></textarea></td>
+  </tr>
+  <tr>
+    <td>AED Make</td>
+    <td><input name="aed_make" value="<?php echo $aed['aed_make']; ?>"></td>
+  </tr>
+  <tr>
+    <td>AED Model</td>
+    <td><input name="aed_model" value="<?php echo $aed['aed_model']; ?>"></td>
+  </tr>
+  
+  <tr>
+    <td>AED Asset Tag</td>
+    <td><input name="aed_assettag" value="<?php echo $aed['aed_assettag']; ?>"></td>
+  </tr>
+  <tr>
+    <td>AED Serial Number</td>
+    <td><input name="aed_serialnumber" value="<?php echo $aed['aed_serialnumber']; ?>"></td>
+  </tr>
+  <tr>
+    <td>AED Manufacture Date</td>
+    <td><input name="aed_manufacturedate" type="date" max="<?php echo date('Y-m-d'); ?>" value="<?php if($aed['aed_manufacturedate'] != null) echo date('Y-m-d',strtotime($aed['aed_manufacturedate'])); ?>"></td>
+  </tr>
+  <tr>
+    <td>AED Battery Manufacture Date</td>
+    <td><input name="aed_battery_manufacturedate" type="date" max="<?php echo date('Y-m-d'); ?>" value="<<?php if($aed['aed_battery_manufacturedate'] != null) echo date('Y-m-d',strtotime($aed['aed_battery_manufacturedate'])); ?>"></td>
+  </tr>
+  <tr>
+    <td>AED CE Mark</td>
+    <td>
+      <select name="aed_cemark">
+        <option value="1" <?php if($aed['aed_cemark'] != 0) echo "selected"; ?>>Yes</option>
+        <option value="0" <?php if($aed['aed_cemark'] == 0) echo "selected"; ?>>No</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>AED Battery Status / Bars</td>
+    <td><input name="aed_batterystatus" value="<?php echo $aed['aed_batterystatus']; ?>"></td>
+  </tr>
+  <tr>
+    <td>AED Registered on App</td>
+    <td>
+      <select name="aed_registered">
+        <option value="1" <?php if($aed['aed_registered'] != 0) echo "selected"; ?>>Yes</option>
+        <option value="0" <?php if($aed['aed_registered'] == 0) echo "selected"; ?>>No</option>
+      </select>
+    </td>
+  </tr>
+   <tr>
+    <td rowspan="4">Defib Pads</td>
+    <td>Type: 
+      <select name="aed_pads1_type">
+        <option value="0" <?php if($aed['aed_pads1_type'] == 0) echo "selected"; ?>>-</option>
+        <option value="1" <?php if($aed['aed_pads1_type'] == 1) echo "selected"; ?>>Adult</option>
+        <option value="2" <?php if($aed['aed_pads1_type'] == 2) echo "selected"; ?>>Child</option>
+        <option value="3" <?php if($aed['aed_pads1_type'] == 3) echo "selected"; ?>>Duel</option>
+      </select>
+      | Expiry Date: <input name="aed_pads1_expiry" type="date" value="<?php if($aed['aed_pads1_expiry'] != null) echo date('Y-m-d',strtotime($aed['aed_pads1_expiry'])); ?>"> <?php /*  min="<?php echo date('Y-m-d'); ?>"*/ ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Type: 
+      <select name="aed_pads2_type">
+        <option value="0" <?php if($aed['aed_pads2_type'] == 0) echo "selected"; ?>>-</option>
+        <option value="1" <?php if($aed['aed_pads2_type'] == 1) echo "selected"; ?>>Adult</option>
+        <option value="2" <?php if($aed['aed_pads2_type'] == 2) echo "selected"; ?>>Child</option>
+        <option value="3" <?php if($aed['aed_pads2_type'] == 3) echo "selected"; ?>>Duel</option>
+      </select>
+      | Expiry Date: <input name="aed_pads2_expiry" type="date" value="<?php if($aed['aed_pads2_expiry'] != null) echo date('Y-m-d',strtotime($aed['aed_pads2_expiry'])); ?>"> <?php /*  min="<?php echo date('Y-m-d'); ?>"*/ ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Type: 
+      <select name="aed_pads3_type">
+        <option value="0" <?php if($aed['aed_pads3_type'] == 0) echo "selected"; ?>>-</option>
+        <option value="1" <?php if($aed['aed_pads3_type'] == 1) echo "selected"; ?>>Adult</option>
+        <option value="2" <?php if($aed['aed_pads3_type'] == 2) echo "selected"; ?>>Child</option>
+        <option value="3" <?php if($aed['aed_pads3_type'] == 3) echo "selected"; ?>>Duel</option>
+      </select>
+      | Expiry Date: <input name="aed_pads3_expiry" type="date" value="<?php if($aed['aed_pads3_expiry'] != null) echo date('Y-m-d',strtotime($aed['aed_pads3_expiry'])); ?>"> <?php /*  min="<?php echo date('Y-m-d'); ?>"*/ ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Type: 
+      <select name="aed_pads4_type">
+        <option value="0" <?php if($aed['aed_pads4_type'] == 0) echo "selected"; ?>>-</option>
+        <option value="1" <?php if($aed['aed_pads4_type'] == 1) echo "selected"; ?>>Adult</option>
+        <option value="2" <?php if($aed['aed_pads4_type'] == 2) echo "selected"; ?>>Child</option>
+        <option value="3" <?php if($aed['aed_pads4_type'] == 3) echo "selected"; ?>>Duel</option>
+      </select>
+      | Expiry Date: <input name="aed_pads4_expiry" type="date" value="<?php if($aed['aed_pads4_expiry'] != null) echo date('Y-m-d',strtotime($aed['aed_pads4_expiry'])); ?>"> <?php /*  min="<?php echo date('Y-m-d'); ?>"*/ ?>
+    </td>
+  </tr>
+  <tr>
+    <td>Box Asset Tag</td>
+    <td><input name="box_assettag" value="<?php echo $aed['box_assettag']; ?>"></td>
+  </tr>
+  <tr>
+    <td>Box Locked</td>
+    <td>
+      <select name="box_locked">
+        <option value="1" <?php if($aed['box_locked'] != 0) echo "selected"; ?>>Yes</option>
+        <option value="0" <?php if($aed['box_locked'] == 0) echo "selected"; ?>>No</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>Box Access Code (If Applicable)</td>
+    <td><input name="box_accesscode" value="<?php echo $aed['box_accesscode']; ?>"></td>
+  </tr>
+  <tr>
+    <td>Box Power</td>
+    <td>
+      <select name="box_power">
+        <option value="1"<?php if($aed['box_power'] == 1) echo "selected"; ?>>Yes - Connected & Turned On</option>
+        <option value="2"<?php if($aed['box_power'] == 2) echo "selected"; ?>>No - Disconnected / Turned Off</option>
+        <option value="3"<?php if($aed['box_power'] == 3) echo "selected"; ?>>No - No Connections</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>CPR Rescue Ready Kit</td>
+    <td>
+      <select name="box_rescuereadykit">
+        <option value="1" <?php if($aed['box_rescuereadykit'] != 0) echo "selected"; ?>>Yes</option>
+        <option value="0" <?php if($aed['box_rescuereadykit'] == 0) echo "selected"; ?>>No</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>AED Service Contract</td>
+    <td>
+      <select name="aed_servicecontract">
+        <option value="1" <?php if($aed['aed_servicecontract'] != 0) echo "selected"; ?>>Yes</option>
+        <option value="0" <?php if($aed['aed_servicecontract'] == 0) echo "selected"; ?>>No</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>Any Other Info<br>
+    e.g. Installed Outside On South Facing Wall</td>
+    <td><textarea name="otherinfo" cols="40" rows="3"><?php echo $aed['otherinfo']; ?></textarea></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center;"><button type="submit" class="btn btn-sm btn-primary">Update AED</button></td>
+  </tr>
+</table>
+</form>
+</div>
+<?php
+
+?>

@@ -27,4 +27,5 @@ ErrorDocument 500 /error.php?error=500
 ####### Clean URLS #######
 
 RewriteRule ^([^/\.]+).htm?$ index.php?pg=$1 [L]
+RewriteRule ^([^/\.]+)/([^/\.]+).htm?$ index.php?pg=$1&id=$2 [L]
 RewriteRule ^images/([^/\.]+).([^/\.]+)?$ core/img-view.php?pic=$1&ext=$2
