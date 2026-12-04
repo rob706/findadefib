@@ -78,7 +78,7 @@
             ";
         }
 
-        ?>/*{
+        /*{
             address: '215 Emily St, MountainView, CA',
             description: 'Single family house with modern design',
             price: '$ 3,889,000',
@@ -119,5 +119,5 @@
                 lng: 14.4857,
             },
             status: 'broken',
-        },*/
+        },*/?>
     ];
